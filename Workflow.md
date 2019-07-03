@@ -15,6 +15,8 @@ You can create it through:
 - `Colorbleed > Rendering > DL Submission Settings UI` (**recommended**, as this allows to customize how your scene gets submitted)
 - OR `Avalon > Create.. > Render Globals`
 
+With the render globals created you can do `Avalon > Publish..` to start submitting your scene.
+
 #### Rendering multiple cameras per layer
 
 With [the support for multiple cameras per renderlayer](https://github.com/Colorbleed/colorbleed-config/pull/237) it is now possible to submit a single layer with multiple cameras. To do this:
