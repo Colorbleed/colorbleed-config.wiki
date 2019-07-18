@@ -15,6 +15,17 @@ The requirements for publishing a rig is that the publish instance's `out_SET` a
 - `controls_SET`: This should house the control transforms (not parent groups) and will be validated on having no keys on unlocked keyable attributes, have default values for all transform controls (zero translate, zero rotate, one scale) and ensure the Visibility attribute is locked (so one doesn't accidentally key it)
 - `out_SET`: This is the out publishable content that the rig will output after animation. Usually this is the parent group that contains all *output* geometry in the rig. This will end up generating an Alembic pointcache from the animation scene.
 
+## Lookdev
+
+The *Look Development* is the process of generating textures and shaders to apply to a model. Our look development process is built-around Maya and is published as the `colorbleed.look` family.
+
+The look development process is renderer-agnostic and should support basically all render engines that apply shaders as `shadingEngines` to the geometry. This is how Maya by default assigns shaders internally.
+
+The `colorbleed.look` family output results in:
+- A mayaAscii (`.ma`) file that contains the Maya shaders.
+- A JSON shader relationhips (`.json`) file that holds which shader should be applied to which mesh by `.cbId`.
+- A `resources/` folder that contains any textures (incl. sequences or UDIM) used by the shaders (from Maya `file` nodes)
+
 ## Lighting (rendering)
 
 The Colorbleed-config supports rendering in Maya and is relatively renderer-agnostic so should work with most renderers. It has been tested and used with V-Ray (vrayformaya), Redshift and Arnold (mtoa). We usually refer to this task as `lighting`.
