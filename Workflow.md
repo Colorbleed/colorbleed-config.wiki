@@ -1,10 +1,23 @@
 Some minor notes on Workflow with colorbleed-config. _Will move to extended documentation at some point._
 
+## Modeling
 
+At Colorbleed we mostly model in Maya and for generating a model publish we have a relatively strict `colorbleed.model` family that performs a lot of checks on your geometry, e.g. UVs, naming conventions, freeze transforms, invalid polygons, etc. This is to ensure output models have a consistency of being relatively clean and you can have thorough expectations of the output.
 
-## Rendering
+**Note:** For output content that is less strict and/or animated you can use the `colorbleed.pointcache` family that is less strict and outputs only an Alembic `.abc` pointcache. However, we do recommend the workflow with models as it ensures clean propagation of input models for rigging and other stages of production.
 
-The Colorbleed-config supports rendering in Maya and is relatively renderer-agnostic so should work with most renderers. It has been tested and used with V-Ray (vrayformaya), Redshift and Arnold (mtoa).
+## Rigging
+
+The `colorbleed.rig` family generates a `mayaAscii` file that contains a rig with controls. Upon loading a rig it will automatically create a publish instance for that character, so that when the animator is done you can directly consistently publish the output.
+
+The requirements for publishing a rig is that the publish instance's `out_SET` and `controls_SET` must at least be populated with some content. 
+
+- `controls_SET`: This should house the control transforms (not parent groups) and will be validated on having no keys on unlocked keyable attributes, have default values for all transform controls (zero translate, zero rotate, one scale) and ensure the Visibility attribute is locked (so one doesn't accidentally key it)
+- `out_SET`: This is the out publishable content that the rig will output after animation. Usually this is the parent group that contains all *output* geometry in the rig. This will end up generating an Alembic pointcache from the animation scene.
+
+## Lighting (rendering)
+
+The Colorbleed-config supports rendering in Maya and is relatively renderer-agnostic so should work with most renderers. It has been tested and used with V-Ray (vrayformaya), Redshift and Arnold (mtoa). We usually refer to this task as `lighting`.
 
 #### Submitting renders to Deadline
 
