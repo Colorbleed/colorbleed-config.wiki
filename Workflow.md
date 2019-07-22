@@ -106,7 +106,7 @@ To submit your renders the first thing you'll need to do is create a "renderglob
 
 You can create it through:
 
-- `Colorbleed > Rendering > DL Submission Settings UI` (**recommended**, as this allows to customize how your scene gets submitted)
+- `Colorbleed > Rendering > DL Submission Settings UI` (**recommended**, as this allows to customize how your scene gets submitted) available as a separate tool: [maya-deadline-submission-settings](https://github.com/Colorbleed/maya-deadline-submission-settings)
 - OR `Avalon > Create.. > Render Globals`
 
 With the render globals created you can do `Avalon > Publish..` to start submitting your scene.
