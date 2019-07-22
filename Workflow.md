@@ -26,6 +26,21 @@ The `colorbleed.look` family output results in:
 - A JSON shader relationhips (`.json`) file that holds which shader should be applied to which mesh by `.cbId`.
 - A `resources/` folder that contains any textures (incl. sequences or UDIM) used by the shaders (from Maya `file` nodes)
 
+#### Look variations (subsets) per Renderlayer
+
+It is possible to publish different look subsets from a single file, e.g. a `blue` and a `red` variation for the same asset. To support this the creation of the look through `Avalon > Create.. > Look` imprints the currently active renderlayer into the instance. This is visible in the Attribute Editor for the instance* as the `renderLayer` attribute.
+
+For example one can use the `masterLayer` for the `blue` subset and a separate `redLayer` renderlayer for the `red` subset. To do this:
+
+1. Go to `masterLayer`.
+2. Create look `lookBlue`.
+3. Go to `redLayer`.
+4. Create look `lookRed`.
+
+When publishing now the active shaders will be collected and published from their respective renderlayers, as can be seen in the instance's attribute editor.
+
+_*Note: due to a bug in Maya 2018/2019 custom attributes on objectSets are visible under the "Arnold Attributes" tab whenever Arnold is loaded._
+
 ## Lighting (rendering)
 
 The Colorbleed-config supports rendering in Maya and is relatively renderer-agnostic so should work with most renderers. It has been tested and used with V-Ray (vrayformaya), Redshift and Arnold (mtoa). We usually refer to this task as `lighting`.
