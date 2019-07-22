@@ -39,7 +39,7 @@ For example one can use the `masterLayer` for the `blue` subset and a separate `
 
 When publishing now the active shaders will be collected and published from their respective renderlayers, as can be seen in the instance's attribute editor.
 
-_*Note: due to a bug in Maya 2018/2019 custom attributes on objectSets are visible under the "Arnold Attributes" tab whenever Arnold is loaded._
+_*Note: due to a bug in Maya 2018/2019 custom attributes on objectSets are visible under the `Arnold > Extra Attributes` tab as opposed to `Extra Attributes` whenever Arnold is loaded._
 
 ## Lighting (rendering)
 
