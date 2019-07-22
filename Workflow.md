@@ -1,5 +1,15 @@
 Some minor notes on Workflow with colorbleed-config. _Will move to extended documentation at some point._
 
+At Colorbleed we've a couple of regular stages in production that we separated:
+
+- [Modeling](#modeling)
+- [Rigging](#rigging)
+- [Look Development](#lookdev)
+- Grooming
+- [FX](#fx)
+- [Lighting (Rendering)](#lighting-rendering)
+- [Compositing](#compositing)
+
 ## Modeling
 
 At Colorbleed we mostly model in Maya and for generating a model publish we have a relatively strict `colorbleed.model` family that performs a lot of checks on your geometry, e.g. UVs, naming conventions, freeze transforms, invalid polygons, etc. This is to ensure output models have a consistency of being relatively clean and you can have thorough expectations of the output.
@@ -39,7 +49,17 @@ For example one can use the `masterLayer` for the `blue` subset and a separate `
 
 When publishing now the active shaders will be collected and published from their respective renderlayers, as can be seen in the instance's attribute editor.
 
-_*Note: due to a bug in Maya 2018/2019 custom attributes on objectSets are visible under the `Arnold > Extra Attributes` tab as opposed to `Extra Attributes` whenever Arnold is loaded._
+_*Note: due to a bug in Maya 2018/2019 custom attributes on objectSets are visible under the "Arnold Attributes" tab whenever Arnold is loaded._
+
+## FX
+
+The majority of the FX we produce with [SideFX Houdini](https://www.sidefx.com/products/houdini/). However, this could also be created in Maya since most of our effects work, including smoke, demolitions, jiggle sims, fire and so forth result in an Alembic pointcache or OpenVDB sequence. As such, whatever generates those outputs could be used in production.
+
+#### Publishing in Houdini
+
+To publish content in Houdini you create the output instance through `Avalon > Create..`. The instances will be generated as `ROP` nodes in Houdini's `/out` context.
+
+For example, publishing a Pointcache will generate an *Alembic ROP* node in `/out` where the SOP Path attribute is (by default) set to the currently selected node upon creation of the instance. This SOP Path refers to the Houdini node path that it will publish.
 
 ## Lighting (rendering)
 
@@ -65,3 +85,15 @@ With [the support for multiple cameras per renderlayer](https://github.com/Color
 3. Submit your render.
 
 It's important to understand that the resulting published subset will be prefixed with the camera name. As such, it's good to ensure your camera name/hierarchy is as you expect them on the first submission and keep them the same over time.
+
+#### Deadline Web Service (Submit to Deadline)
+
+The code that `colorbleed-config` uses to submit to Deadline runs though the Deadline Web Service as opposed to the local Deadline commands. As such, this means you will need to have the Deadline Web Service running on the server and you'll have to set the environment variable `AVALON_DEADLINE` to your Deadline Web Service's address, e.g. `http://servername:8082`.
+
+_Note: The Deadline Web Service does not automatically come installed with the Deadline Repository installation but instead is part of the Deadline Client installation files. As such when you run the Web Service on the same machine that hosts the Deadline Repository then you will also need to install the Deadline Web Service from the Client files._
+
+## Compositing
+
+[Fusion](https://www.blackmagicdesign.com/products/fusion) is our main tool for compositing and is implemented within the Avalon pipeline and colorbleed-config. As such it is possible to load published image sequences (renders) through the Avalon Loader and manage them in your comp with the Avalon Manager. Similarly publishing is supported in Fusion to render locally or submit to deadline and publish the resulting output as the composited image sequence.
+
+*Due to no scripting support in BlackmagicDesign's Fusion for importing Alembic it's impossible to load Alembic files through the API. As such the Colorbleed-config does not support loading Alembic files (or Maya Cameras) through the Avalon Loader. These can currently only be loaded manually through the Fusion interface.*
