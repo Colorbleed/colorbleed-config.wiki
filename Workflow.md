@@ -51,6 +51,41 @@ When publishing now the active shaders will be collected and published from thei
 
 _*Note: due to a bug in Maya 2018/2019 custom attributes on objectSets are visible under the "Arnold Attributes" tab whenever Arnold is loaded._
 
+#### Assigning a published look.
+
+To assign a published look the easiest way for an artist would be to use the [Maya Look Assigner](https://github.com/Colorbleed/maya-look-assigner). With this interface one can list all available looks for the current geometry in the scene and assign it right away.
+
+To assign the shader with the Look Manager **right-click** on the Looks on the right-hand side and click "Assign looks.."
+
+##### Assigning a publish look in code.
+
+This can also be done with the `colorbleed.maya.lib.assign_look` function, for example:
+
+```python
+from maya import cmds
+import colorbleed.maya.lib as lib
+import avalon.io as io
+
+# Get all DAG nodes for current selection
+nodes = cmds.ls(dag=True, selection=True, long=True)
+
+# Get the latest version for look default for asset Hero
+# using avalon.io
+asset = io.find_one({"name": "Hero", 
+                     "type": "asset"})
+subset = io.find_one({"name": "lookDefault", 
+                      "type": "subset", 
+                      "parent", asset["_id"]})
+version = io.find_one({"type": "version", 
+                       "parent": subset["_id"]}, 
+                       sort=[("name", -1)])
+
+# Assign this version to all nodes
+# note: that it will skip assignment to nodes that are
+#       included as related nodes in that specific look.
+lib.assign_look(nodes, version)
+```
+
 ## FX
 
 The majority of the FX we produce with [SideFX Houdini](https://www.sidefx.com/products/houdini/). However, this could also be created in Maya since most of our effects work, including smoke, demolitions, jiggle sims, fire and so forth result in an Alembic pointcache or OpenVDB sequence. As such, whatever generates those outputs could be used in production.
