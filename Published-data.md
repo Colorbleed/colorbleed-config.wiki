@@ -23,6 +23,8 @@ Here's an overview of published data and how they are intended to be used. It al
 | `comment` | An artist defined comment for this publish. _Also visualized in Avalon core loader, right-hand side._ |
 | `time` | A timestamp of the creation date time, e.g `20190724T182854Z` _Also visualized in Avalon core loader as a human readable date format._ |
 
+Note the [required attributes for version data in the Version Schema in avalon core](https://github.com/Colorbleed/core/blob/master/avalon/schema/version-2.0.json#L50). It is up to the config to validate against the schema before you write the data into the database.
+
 #### Representation data
 
 | Name | Description |
