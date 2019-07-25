@@ -11,7 +11,7 @@ Here's an overview of published data and how they are intended to be used. It al
 
 | Name | Description |
 |---------------|-----|
-| `families` | List of family names this publish belongs to. _Also visualized in Avalon core loader and used `api.load`._ Note: Loader still visually only shows the first family in the list |
+| `families` | List of family names this publish belongs to. _Also visualized in Avalon core loader and used by `api.load`._ Note: Loader still visually only shows the first family in the list |
 | `startFrame` | The start frame of the sequence. _Also visualized in Avalon core loader._ |
 | `endFrame` | The end frame of the sequence. _Also visualized in Avalon core loader._ |
 | `handles`| Start/end frame handles (e.g. 1 means an extra frame in front and after). _Also visualized in Avalon core loader._ |
