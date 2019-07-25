@@ -111,6 +111,12 @@ You can create it through:
 
 With the render globals created you can do `Avalon > Publish..` to start submitting your scene.
 
+#### Rendering custom frame ranges (explicit frame list)
+
+You can use [Deadline Frame List Formatting](https://www.awsthinkbox.com/frame-list-formatting-options) to specify custom frames for rendering as opposed to a start-end frame range. [This implementation](https://github.com/Colorbleed/colorbleed-config/pull/240) allows for *holes* in the render range and you can submit a sequence as `1-100,300-400` for example.
+
+To activate this use the `useCustomFrameList` on the `renderglobalsDefault` instance and then set the frame list value in the `frameList` string attribute to your custom frame list.
+
 #### Rendering multiple cameras per layer
 
 With [the support for multiple cameras per renderlayer](https://github.com/Colorbleed/colorbleed-config/pull/237) it is now possible to submit a single layer with multiple cameras. To do this:
