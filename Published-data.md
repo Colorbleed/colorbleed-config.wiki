@@ -21,7 +21,8 @@ Here's an overview of published data and how they are intended to be used. It al
 
 #### Representation data
 
-- `inputs`: The input dependencies that were used to create this publish for [Input/Output Tracking](https://github.com/getavalon/core/issues/395). This should be a list of `avalon.io.ObjectId` (pymongo database object id).
+- `inputs`: The input dependencies that were used to create this publish for [Input/Output Tracking](https://github.com/getavalon/core/issues/395). This should be a list of `avalon.io.ObjectId` (pymongo database object id) referring to *Representation ids*.
+  * This is stored on the representation to allow quick traversals upstream/downstream as it also refers to representations.
 
 ## To be implemented
 
