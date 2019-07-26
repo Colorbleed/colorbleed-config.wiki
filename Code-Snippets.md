@@ -118,7 +118,7 @@ for container in containers:
 
 ## Publishing
 
-The Avalon pipeline uses [Pyblish](https://pyblish.com/) for publishing. As such you can publish through a nice interface using [Pyblish-QML](https://github.com/pyblish/pyblish-qml) or [Pyblish-Lite](https://github.com/pyblish/pyblish-lite). However, you can also publish directly through Python. This would also work for example when running an application in the background, for example if you want to publish on the farm.
+The Avalon pipeline uses [Pyblish](https://pyblish.com/) for publishing. As such you can publish through a nice interface using [Pyblish-QML](https://github.com/pyblish/pyblish-qml) or [Pyblish-Lite](https://github.com/pyblish/pyblish-lite). However, you can also publish directly through Python. This would also work when running an application in the background, for example if you want to publish on the farm.
 
 For publishing with pyblish easily through python directly it offers some utility functions in [`pyblish.util`](https://github.com/pyblish/pyblish-base/blob/master/pyblish/util.py).
 
