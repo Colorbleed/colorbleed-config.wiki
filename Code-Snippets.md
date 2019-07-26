@@ -80,9 +80,18 @@ loaders = list(api.discover(api.Loader))
 compatible_loaders = api.loaders_from_representation(loaders, representation_id)
 ```
 
-###### Checking compatibility of a single loader
+#### Check compatibility of a single loader with a representation
 
-However, if you have a single Loader and want to check whether it's compatible you can do so too. This function however is **not exposed in [`avalon.api`](https://github.com/getavalon/core/blob/master/avalon/api.py)** as such it is not enforced to keep its function signature backwards compatible throughout development. It could be stable for use, however the behavior of the functions might change in the future.
+If you have a single Loader and want to check whether it's compatible you can do so using `api.loaders_from_representation` too, just a pass it `[loader]`.
+
+```python
+import avalon.api as api
+
+compatible_loaders = api.loaders_from_representation([loader], representation_id)
+is_compatible = any(compatible_loaders)
+```
+
+Avalon does have a function to check compatibility of a single Loader. However this function is **not exposed in [`avalon.api`](https://github.com/getavalon/core/blob/master/avalon/api.py)** as such it is not enforced to keep its function signature backwards compatible throughout development. It could be stable for use, however the behavior of the functions might change in the future.
 
 ```python
 import avalon.pipeline
@@ -91,13 +100,7 @@ context = avalon.pipeline.get_representation_context(representation_id)
 is_compatible = avalon.pipeline.is_compatible_loader(loader, context)
 ```
 
-As such, to ensure a stable future, use the `avalon.api` instead:
-```python
-import avalon.api as api
-
-compatible_loaders = api.loaders_from_representation([loader], representation_id)
-is_compatible = any(compatible_loaders)
-```
+As such, to ensure a stable future, use the `avalon.api`.
 
 #### Remove all loaded containers from your current scene
 
