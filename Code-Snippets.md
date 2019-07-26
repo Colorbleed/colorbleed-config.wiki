@@ -68,3 +68,14 @@ assert loader, "Loader not found.."
 # Assuming you already have the reprsentation document you can load it directly
 api.load(loader, representation)
 ```
+
+### List the available Loaders for a representation
+
+You can easily filter the discoverable Loaders to only those that are compatible with a specific representation.
+
+```python
+import avalon.api as api
+
+loaders = list(api.discover(api.Loader))
+compatible_loaders = api.loaders_from_representation(loaders, representation)
+```
