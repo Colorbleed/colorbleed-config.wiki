@@ -20,11 +20,34 @@ for asset in io.find({"name": pattern, "type": "asset"}):
 
 #### List all distinct values for a specific key
 
-Using MongoDB it's trivial to list the unique set of values for a specific key using `distinct`.
+Using MongoDB it's trivial to list the unique set of values for a specific key using [`distinct`](https://docs.mongodb.com/manual/reference/method/db.collection.distinct/).
 
 ```python
 import avalon.io as io
 
 # Get all families that are stored in all versions in version["data"]["families"]
 families = io.distinct("data.families", {"type": "version"})
+```
+
+#### Get the latest version of a publish for subset `modelDefault` for asset `hero_x`
+
+```python
+import avalon.io as io
+
+def get_latest_version(asset_name, subset_name):
+    # Get asset and its subset by name
+    asset = io.find_one({"name": asset_name, 
+                                    "type": "asset"})
+    subset = io.find_one({"name": subset_name, 
+                                     "type": "subset", 
+                                     "parent": asset["_id"]})
+    
+    # Get last version by using io.find_one() and sorting in reverse by name
+    version = io.find_one({"type": "version", 
+                                      "parent": subset["_id"]},
+                                    sort=[("name", -1)])
+                                    
+    return version
+
+version = get_latest_version("hero_x", "modelDefault")
 ```
