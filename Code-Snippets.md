@@ -82,7 +82,7 @@ compatible_loaders = api.loaders_from_representation(loaders, representation_id)
 
 ###### Checking compatibility of a single loader
 
-However, if you have a single Loader and want to check whether it's compatible you can do so too. This function however is **not exposed in `avalon.api`** as such it is not enforced to keep its function signature exactly backwards compatible in the future. It could be stable for use, however the behavior of the functions might change in the future.
+However, if you have a single Loader and want to check whether it's compatible you can do so too. This function however is **not exposed in [`avalon.api`](https://github.com/getavalon/core/blob/master/avalon/api.py)** as such it is not enforced to keep its function signature backwards compatible throughout development. It could be stable for use, however the behavior of the functions might change in the future.
 
 ```python
 import avalon.pipeline
@@ -98,3 +98,20 @@ import avalon.api as api
 compatible_loaders = api.loaders_from_representation([loader], representation_id)
 is_compatible = any(compatible_loaders)
 ```
+
+#### Remove all loaded containers from your current scene
+
+When loading published content into your work file the loaded content can be found in Avalon's Scene Inventory. You can also query these loaded [containers](https://getavalon.github.io/2.0/reference/#container) through the api.
+
+```python
+# Warning: Running this snippet will remove all loaded content from your scene!
+import avalon.api as api
+
+host = api.registered_host()
+containers = host.ls()
+
+for container in containers:
+    api.remove(container)
+```
+
+*Note: It is possible for a Loader implemented in a studio configuration to load data unmanaged without a container. In those specific (rare) cases they will not be found with this method. Similarly Avalon's Scene Inventory will also not show them. The loaded content in those cases is "unmanaged".*
