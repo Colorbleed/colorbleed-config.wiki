@@ -115,3 +115,51 @@ for container in containers:
 ```
 
 *Note: It is possible for a Loader implemented in a studio configuration to load data unmanaged without a container. In those specific (rare) cases they will not be found with this method. Similarly Avalon's Scene Inventory will also not show them. The loaded content in those cases is "unmanaged".*
+
+## Publishing
+
+The Avalon pipeline uses [Pyblish](https://pyblish.com/) for publishing. As such you can publish through a nice interface using [Pyblish-QML](https://github.com/pyblish/pyblish-qml) or [Pyblish-Lite](https://github.com/pyblish/pyblish-lite). However, you can also publish directly through Python. This would also work for example when running an application in the background, for example if you want to publish on the farm.
+
+For publishing with pyblish easily through python directly it offers some utility functions in [`pyblish.util`](https://github.com/pyblish/pyblish-base/blob/master/pyblish/util.py).
+
+```python
+import pyblish.util
+pyblish.util.publish()
+```
+
+However, it's likely you want to check whether your publish succeeded. Note that these utility function returns the Pyblish context:
+
+```python
+import pyblish.util
+context = pyblish.util.publish()
+print(context)
+```
+
+Here's a more verbose example from the [Pyblish documentation on reporting](https://learn.pyblish.com/chapters/16-report-ii.html):
+```python
+import pyblish.util
+context = pyblish.util.publish()
+
+# Create a printed report of errors that occurred
+# See: https://learn.pyblish.com/chapters/16-report-ii.html
+
+header = "{:<10}{:<40} -> {}".format("Success", "Plug-in", "Instance")
+result = "{success:<10}{plugin.__name__:<40} -> {instance}"
+error = "{:<10}+-- EXCEPTION: {:<70}"
+
+results = list()
+for r in context.data["results"]:
+  results.append(result.format(**r))
+  if r["error"]:
+    results.append(error.format("", r["error"]))
+
+report = """
+{header}
+{line}
+{results}
+"""
+print(report.format(header=header,
+                    results="\n".join(results),
+                    line="-" * 70))
+
+```
