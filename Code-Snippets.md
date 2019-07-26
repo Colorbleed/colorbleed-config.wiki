@@ -127,7 +127,7 @@ import pyblish.util
 pyblish.util.publish()
 ```
 
-However, it's likely you want to check whether your publish succeeded. Note that these utility function returns the Pyblish context:
+However, it's likely you want to check whether your publish succeeded. Note that these utility functions return the Pyblish context:
 
 ```python
 import pyblish.util
