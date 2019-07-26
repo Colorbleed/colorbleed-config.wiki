@@ -51,3 +51,20 @@ def get_latest_version(asset_name, subset_name):
 
 version = get_latest_version("hero_x", "modelDefault")
 ```
+
+### Load a representation with a specific loader through `avalon.api`
+
+Avalon comes with a Loader tool that makes it easy for artists to load publishes. However, this snippet shows how to do it through code for when you need some automated loading or load assets in bulk, e.g. for a scene builder.
+
+```python
+import avalon.api as api
+
+# Get the loader plug-in by its name
+name = "AlembicLoader"
+loader = next(loader for loader in api.discover(api.Loader) 
+                     if loader.__name__ = name)
+assert loader, "Loader not found.."
+
+# Assuming you already have the reprsentation document you can load it directly
+api.load(loader, representation)
+```
