@@ -37,15 +37,15 @@ import avalon.io as io
 def get_latest_version(asset_name, subset_name):
     # Get asset and its subset by name
     asset = io.find_one({"name": asset_name, 
-                                    "type": "asset"})
+                         "type": "asset"})
     subset = io.find_one({"name": subset_name, 
-                                     "type": "subset", 
-                                     "parent": asset["_id"]})
+                          "type": "subset", 
+                          "parent": asset["_id"]})
     
     # Get last version by using io.find_one() and sorting in reverse by name
     version = io.find_one({"type": "version", 
-                                      "parent": subset["_id"]},
-                                    sort=[("name", -1)])
+                           "parent": subset["_id"]},
+                          sort=[("name", -1)])
                                     
     return version
 
