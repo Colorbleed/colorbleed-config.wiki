@@ -52,7 +52,7 @@ def get_latest_version(asset_name, subset_name):
 version = get_latest_version("hero_x", "modelDefault")
 ```
 
-### Load a representation with a specific loader through `avalon.api`
+#### Load a representation with a specific loader through `avalon.api`
 
 Avalon comes with a Loader tool that makes it easy for artists to load publishes. However, this snippet shows how to do it through code for when you need some automated loading or load assets in bulk, e.g. for a scene builder.
 
@@ -65,11 +65,11 @@ loader = next(loader for loader in api.discover(api.Loader)
                      if loader.__name__ = name)
 assert loader, "Loader not found.."
 
-# Assuming you already have the reprsentation document you can load it directly
-api.load(loader, representation)
+# Assuming you already have the representation id you can load it directly
+api.load(loader, representation_id)
 ```
 
-### List the available Loaders for a representation
+#### List the available Loaders for a representation
 
 You can easily filter the discoverable Loaders to only those that are compatible with a specific representation.
 
@@ -77,5 +77,24 @@ You can easily filter the discoverable Loaders to only those that are compatible
 import avalon.api as api
 
 loaders = list(api.discover(api.Loader))
-compatible_loaders = api.loaders_from_representation(loaders, representation)
+compatible_loaders = api.loaders_from_representation(loaders, representation_id)
+```
+
+###### Checking compatibility of a single loader
+
+However, if you have a single Loader and want to check whether it's compatible you can do so too. This function however is **not exposed in `avalon.api`** as such it is not enforced to keep its function signature exactly backwards compatible in the future. It could be stable for use, however the behavior of the functions might change in the future.
+
+```python
+import avalon.pipeline
+
+context = avalon.pipeline.get_representation_context(representation_id)
+is_compatible = avalon.pipeline.is_compatible_loader(loader, context)
+```
+
+As such, to ensure a stable future, use the `avalon.api` instead:
+```python
+import avalon.api as api
+
+compatible_loaders = api.loaders_from_representation([loader], representation_id)
+is_compatible = any(compatible_loaders)
 ```
