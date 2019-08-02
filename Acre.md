@@ -2,6 +2,8 @@
 
 Currently we have been dropping the `.toml` environments for our applications and have adopted [Acre](https://github.com/BigRoy/acre) for some slightly more involved environment management.
 
+_As such the [**Acre Branch**](https://github.com/Colorbleed/colorbleed-config/tree/acre) is actually our most active branch._
+
 The nice thing with acre is that we could define one `global.json` and `maya2018.json` instead of relying one one `.toml` file for the application that embeds all data. This allows to make it more easy to manage the environment that our full studio shares.
 
 Additionally, it simplified how we submit our render jobs. We didn't have to pass along the explicit environment variables but we could [just pass along `global;maya2018`](https://github.com/Colorbleed/colorbleed-config/blob/abc555270937019d9e4566d2a313b8274f625318/colorbleed/plugins/maya/publish/submit_maya_render_deadline.py#L168) so that the renderfarm machines could recreate the same environment in their own way. 
