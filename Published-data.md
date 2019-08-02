@@ -40,4 +40,4 @@ The following entries we are **not** storing yet but have spoken about that we m
 | Name | Description |
 |---------------|-----|
 | `frames` | An explicit list of integer frames `[1, 2, 5, 8, 10]` to [allow support for incomplete sequences with holes in the range](https://github.com/Colorbleed/colorbleed-config/pull/240). |
-| `batch_id` | A unique identifier generated at the start of the publish that will help to allow identifying which publishes were generated in one go together, as such which would potentially "belong together". See [Avalon Gitter discussion](https://gitter.im/getavalon/Lobby?at=5d3015f87dbfff3242cb61dc). |
+| `batchId` | A unique identifier generated at the start of the publish that will help to allow identifying which publishes were generated in one go together, as such which would potentially "belong together". See [Avalon Gitter discussion](https://gitter.im/getavalon/Lobby?at=5d3015f87dbfff3242cb61dc). |
