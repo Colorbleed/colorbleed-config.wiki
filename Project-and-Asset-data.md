@@ -1,8 +1,8 @@
-## Project and Asset data
-
 You can customize data and configurations on your project and assets.
 
 _Note: this page is incomplete and is WIP_
+
+## Project and Asset data
 
 #### Asset data
 | Name | Description |
