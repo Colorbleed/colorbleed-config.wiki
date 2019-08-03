@@ -10,9 +10,45 @@ Additionally, it simplified how we submit our render jobs. We didn't have to pas
 
 That allowed [compatibility across multiple OS-es](https://github.com/BigRoy/acre#platform-specific-paths-acreparse). As `maya2018` could define a different environment for Maya on Linux blades than it would build up for Windows machines.
 
+### Requirements
+
+The `acre` branch uses some minor changes in core to [force the launching of applications to use acre to build the environment](https://github.com/Colorbleed/core/blob/acre/avalon/pipeline.py#L452). As such you'll need work with the [colorbleed/core acre branch](https://github.com/Colorbleed/core/tree/acre) for the Launcher to correctly understand how to launch the applications in the `acre` branch.
+
+As this was an ad hoc solution we tried to change as little as possible in core, since we believed we would switch to a more elaborate system in the future. For example [Rez](https://github.com/nerdvegas/rez) or [Allzpark](https://github.com/mottosso/allzpark/). Because we changed so little Avalon's launcher still relies on `.toml` files to exist, however they can now be trimmed down to only the core necessities. For example:
+
+
+**maya2018.toml**
+```toml
+application_dir = "maya"
+default_dirs = [
+	"scenes",
+	"data",
+	"renderData/shaders",
+	"images",
+    "renders"
+]
+label = "Autodesk Maya 2018"
+schema = "avalon-core:application-1.0"
+executable = "maya"
+description = ""
+icon = "cubes"
+color = "#CCBD14"
+order = -2
+
+[copy]
+"{COLORBLEED_CONFIG}/res/workspace.mel" = "workspace.mel"
+
+[environment]
+AVALON_TOOLS="global;maya2018;yeti3.1.11;ffmpeg"
+CREATE_NEW_CONSOLE = "Yes"
+```
+
 ### Example
 
 For example, `global.json` could contain:
+
+
+**global.json**
 ```json
 {
     "SERVER_P": {
@@ -39,6 +75,8 @@ For example, `global.json` could contain:
 ```
 
 And `maya2018.json` could contain:
+
+**maya2018.json**
 ```json
 {
     "MAYA_VERSION": "2018",
