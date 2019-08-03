@@ -12,7 +12,7 @@ That allowed [compatibility across multiple OS-es](https://github.com/BigRoy/acr
 
 ### Requirements
 
-The `acre` branch uses some minor changes in core to [force the launching of applications to use acre to build the environment](https://github.com/Colorbleed/core/blob/acre/avalon/pipeline.py#L452). As such you'll need to work with the [colorbleed/core acre branch](https://github.com/Colorbleed/core/tree/acre) for the Launcher to correctly understand how to launch the applications in the `acre` branch.
+The `acre` branch uses some minor changes in core to [force the launching of applications to use acre to build the environment](https://github.com/Colorbleed/core/blob/acre/avalon/pipeline.py#L452). As such you'll need to work with the [colorbleed/core acre branch](https://github.com/Colorbleed/core/tree/acre) for the Launcher to correctly understand how to launch the applications in the `colorbleed-config` `acre` branch.
 
 As this was an ad hoc solution we tried to change as little as possible in core, since we believed we would switch to a more elaborate system in the future. For example [Rez](https://github.com/nerdvegas/rez) or [Allzpark](https://github.com/mottosso/allzpark/). Because we changed so little Avalon's launcher still relies on `.toml` files to exist, however they can now be trimmed down to only the core necessities. For example:
 
