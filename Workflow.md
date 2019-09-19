@@ -114,7 +114,7 @@ The Yeti Cache family results in a `.fur` sequence (or a single frame if for a s
 
 Note that publishing the yetiCache family will *force* a new simulation. There's currently no implementation that publishes a cache if it's already been cached locally on a disk. It will *always* perform the extraction first.
 
-- This loaded content does **not** need the Yeti Interactive license but uses the Render License as it doesn't compute the the .fur cache. 
+- This loaded published `yetiCache` content does **not** need the Yeti Interactive license but uses the Render License as it doesn't compute the the .fur cache. You will only need an Interactive License for the `yetiRig`.
 - The cache can be loaded and rendered as is. It does **not** require to be reconnected to an input geometry at this stage.
 
 ## FX
