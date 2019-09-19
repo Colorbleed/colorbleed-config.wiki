@@ -5,7 +5,7 @@ At Colorbleed we've a couple of regular stages in production that we separated:
 - [Modeling](#modeling)
 - [Rigging](#rigging)
 - [Look Development](#lookdev)
-- Grooming
+- [Grooming (yeti)](#grooming-yeti)
 - [FX](#fx)
 - [Lighting (Rendering)](#lighting-rendering)
 - [Compositing](#compositing)
@@ -85,6 +85,37 @@ version = io.find_one({"type": "version",
 #       included as related nodes in that specific look.
 lib.assign_look(nodes, version)
 ```
+
+## Grooming (Yeti)
+
+The Grooming workflow in Maya with [Yeti](https://peregrinelabs.com/yeti/) works by:
+
+1. Creating a "yeti groom rig" (`yetiRig`) for an asset.
+2. Loading that into a simulation scene, connecting it with the published character alembic (attach it to a moving character)
+3. Cache out "yeti groom cache" (`yetiCache`) from that scene.
+
+_Warning:_ There is a known bug in Yeti that whenever two different textures with the same name are on the search path (even when in *different yeti nodes!*) that it will re-use the first texture it finds. Please make sure that the textures are named differently for each asset, e.g. `hero_arms_DSP.exr` as opposed to `arms_DSP.exr`.
+
+#### Yeti Rig (`yetiRig` family)
+
+The Yeti Rig family results in a `.ma` file that can be loaded up for simulating moving characters. It will also export a single frame cache that lookdev artists can use to apply shaders and publish the regular `colorbleed.look` shader assignments.
+
+Any textures that are loaded into the Yeti Graph will be included in the publish in its `resources` folder. Upon loading the cache files for the Yeti Rig or Yeti Cache family the loaded yeti node will have this `resources` folder set in the search path. (Note: this is currently a full absolute path; so watch out with mixed-OS farms!)
+
+We recommend structuring the yeti rig in such a way that you have an "inputs_GRP" that makes it easy in the simulation scene to know which meshes should be connected to it and where. Usually we put the Yeti Nodes in an "out_GRP" to indicate that it will be the output to cache of that rig.
+
+The Yeti Rig family automatically creates an `input_SET` inside the publish instance, it's recommended to put the meshes in that set that should end up getting connections from the animation scenes. (E.g. the geometry in the "inputs_GRP" described above). _This `input_SET` was intended for a ["connection manager" to automate the connections to a loaded animation](https://github.com/Colorbleed/maya-yeti-rig-manager) however we never ended up streamlining that workflow as the need wasn't high enough. The prototype exists but we are not actively using it in production._
+
+_Unlike animation rigs loading a yeti rig does **not** automatically create a publish instance for it. You need to manually create the `yetiCache` instances._
+
+#### Yeti Cache (`yetiCache` family)
+
+The Yeti Cache family results in a `.fur` sequence (or a single frame if for a still) that you can load up. 
+
+Note that publishing the yetiCache family will *force* a new simulation. There's currently no implementation that publishes a cache if it's already been cached locally on a disk. It will *always* perform the extraction first.
+
+- This loaded content does **not** need the Yeti Interactive license but uses the Render License as it doesn't compute the the .fur cache. 
+- The cache can be loaded and rendered as is. It does **not** require to be reconnected to an input geometry at this stage.
 
 ## FX
 
