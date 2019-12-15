@@ -1,6 +1,6 @@
 ## Avalon Studio Configurations
 
-The `colorbleed-config` isn't the only studio configuration for Avalon out there. In fact, quite a decent amount of others are being developed of which some are also public. Here are some links to help you find them:
+The [`colorbleed-config`](https://github.com/Colorbleed/colorbleed-config) isn't the only studio configuration for Avalon out there. In fact, quite a decent amount of others are being developed of which some are also public. Here are some links to help you find them:
 
 - [Moonshine VFX - Reveries config](https://github.com/MoonShineVFX/reveries-config)
 - [Pypeclub - Pype config](https://github.com/pypeclub/pype)
