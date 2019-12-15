@@ -1,5 +1,22 @@
 # FAQ
 
+### How to get started with Colorbleed config?
+
+Installing any custom studio config for Avalon is done by having its Python package on your `PYTHONPATH` so it's accessible and let Avalon know you want that particular on by setting an environment variable to its name: `AVALON_CONFIG`. In this case to `colorbleed`
+
+Note that a studio configuration can have custom dependencies that you'll need to have to make sure it works. E.g. Colorbleed does have some, which are currently not mentioned anywhere in the README. **TODO**
+
+In the case of Colorbleed. I'd recommend using the [`acre` branch](https://github.com/Colorbleed/colorbleed-config/tree/acre), because that's the one that we actually update lately. We will move back to `master` once we've dropped need for [`acre`](https://github.com/BigRoy/acre) environment management.
+
+Dependencies I know of out of the top of my head:
+- https://github.com/BigRoy/acre
+- https://github.com/Colorbleed/scriptsmenu
+- https://github.com/Colorbleed/maya-look-assigner (not required, but used in production for shader assignment in maya)
+
+I believe that's what you might need to avoid any errors during launch.
+A very very long time ago someone else got stuck and created [this issue](https://github.com/Colorbleed/colorbleed-config/issues/164). I'm not sure if any of it is still relevant... but it might help answer some of your questions.
+
+
 ### What is your publish workflow? 
 
 How do we *Ingest* new files?
