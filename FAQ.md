@@ -1,5 +1,9 @@
 # FAQ
 
+Reference discussions:
+
+- [Questions on Avalon Gitter on Getting Started with Avalon+Colorbleed](https://gitter.im/getavalon/Lobby?at=5df659c42bca3016aa84a94f)
+
 ### How to get started with Colorbleed config?
 
 Installing any custom studio config for Avalon is done by having its Python package on your `PYTHONPATH` so it's accessible and let Avalon know you want that particular on by setting an environment variable to its name: `AVALON_CONFIG`. In this case to `colorbleed`
