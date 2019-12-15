@@ -30,3 +30,13 @@ This is done through Pyblish plug-ins that "extract" from the DCC. These plug-in
 Actual ingestion into the database is done through one common plugin, see the [Integrator](https://github.com/Colorbleed/colorbleed-config/blob/acre/colorbleed/plugins/global/publish/integrate.py). This creates the new version in the database and transfers the files to its version folder.
 
 If you're looking for ingesting e.g. many footage/files given by someone and automatically batch ingesting them. Currently there's no ready tool to do so. Potentially it could be done with a Python script, but there's no toolset available to quickly let you do this. Feel free to create an [Issue](https://github.com/Colorbleed/colorbleed-config/issues) if you need it.
+
+### How does rendering on the farm work? Do the nodes needs same setup and environment? Do you share the same folder on clients or do you install avalon on each artist client?
+
+At Colorbleed we have a mixed OS farm (Windows workstations, and Windows/Linux farm). Basically we have the Python environment and plug-ins exposed to the farm through a network storage. Then we use [`acre`](https://github.com/BigRoy/acre) to build the environment variables for any slave as it initializes through Deadline, for that we use a `GlobalJobPreLoad.py` (out of the top of my head that's the name).
+
+Along with the Deadline jobs we [submit the current user "acre environment"](https://github.com/Colorbleed/colorbleed-config/blob/acre/colorbleed/plugins/maya/publish/submit_maya_publish_deadline.py#L122) which consists of a string of tools like: `global;maya;yeti;ffmpeg`. This is passed to the Deadline job as environment variable `AVALON_TOOLS` which the slave reads and initializes.
+
+However, this could be quite different from how others using Avalon might be doing it. We're only doing it this way due to `acre` making it trivial to manage the mixed-OS paths for the dependencies.
+
+As such, Avalon is basically available on the network and it is not installed locally per slave.
