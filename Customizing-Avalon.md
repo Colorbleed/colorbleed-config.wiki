@@ -28,7 +28,7 @@ There are quite a few ways you can customize how Avalon behaves so you can adjus
 
 ## Avalon Plug-ins
 
-Avalon allows to define *plugins* to define the behavior for your pipeline. Usuaully these boil down to three different 
+Avalon allows to define *plugins* to define the behavior for your pipeline. 
 
 ### Creators
 
