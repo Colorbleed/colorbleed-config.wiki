@@ -80,3 +80,5 @@ def install():
     from avalon.tools import workfiles
     workfiles.show()
 ```
+
+This code is then triggered by `avalon.api.install()` when installing the host itself.
