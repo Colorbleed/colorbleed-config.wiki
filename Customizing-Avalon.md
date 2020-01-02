@@ -79,3 +79,22 @@ In essence it comes down to:
 2. Expose an `install()` and `uninstall()` method. It's recommended import the functions from another module inside the hosts' package like is done [here](https://github.com/getavalon/core/blob/master/avalon/houdini/__init__.py#L2). Usually Avalon host integration import from a file called `pipeline.py` which then implements the integration details.
 
 4. Set up the [Work Files API for the Host](https://github.com/getavalon/core/blob/master/avalon/tools/workfiles/README.md#implementing-a-new-host-integration-for-work-files) otherwise the Work Files tool will not work. 
+
+### Containerise and parse container
+
+Many of the host implementations currently expose a `containerise` method to make it simple for configs to load whatever content they need and then containerise it so that Avalon can correctly find it as loaded content with `ls()` function for that host.
+
+The `containerise` and `parse_container` method are **not required** for a functioning integration. However, having these available across multiple integrations in a similar way does make it easier for those familiar with one integration to adopt another.
+
+So what do they do and why are they there?
+
+To answer that question it is important to understand the `ls()` method of that host. Implementing that method basically means what is the best way in that Host application to "find" the loaded content and identify all of it as whatever is loaded. Basically how can we find the group, container, collection of loaded content efficiently without setting very harsh requirements on the studio configuration and how a studio's pipeline would function.
+
+- In Maya for example, we chose to use an `objectSet`. This is perfect, because we then have a simple node type we can query. It can have any members (e.g. any loaded content). And beyond Maya's referencing it means we can even track loaded non-referenced nodes. So when using `avalon.maya.containerise` on your loaded content it will make an `objectSet` that the `ls()` method will find as a valid container.
+
+- In Fusion we just allow any "loader" to be found, because the node-based nature of Fusion whatever is loaded usually boils down to a single node.
+
+**But how do we recognize actual containers?**
+
+A `container` in Avalon must adhere to the [`avalon-core:container` schema](https://github.com/getavalon/core/blob/master/avalon/schema/container-2.0.json). As such the result of `ls()` must be able to return that data. Usually the `containerise` functions embed this information on the container (e.g. objectSet in Maya or loader in Fusion) so that `ls()` can easily retrieve it. This parsing of the container data from the node is what `parse_container` does. Pass it the expected node type for that host integration, and it returns the valid container. [The Fusion `parse_container` is a good reference.](https://github.com/getavalon/core/blob/d380d88861764a1a53e49de5a7066f1f6de313e5/avalon/fusion/pipeline.py#L120L145)
+
