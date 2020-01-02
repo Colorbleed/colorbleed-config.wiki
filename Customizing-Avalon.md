@@ -84,7 +84,7 @@ In essence it comes down to:
 
 Many of the host implementations currently expose a `containerise` method to make it simple for configs to load whatever content they need and then containerise it so that Avalon can correctly find it as loaded content with `ls()` function for that host.
 
-The `containerise` and `parse_container` method are **not required** for a functioning integration. However, having these available across multiple integrations in a similar way does make it easier for those familiar with one integration to adopt another.
+The `containerise` and `parse_container` method are **not required** for a functioning integration. However, having these available across multiple integrations in a similar way does make it easier for those familiar with one integration to adopt another. Note how for example the Fusion integration does **not** currently expose `containerise` but instead has [`imprint_container`](https://github.com/getavalon/core/blob/d380d88861764a1a53e49de5a7066f1f6de313e5/avalon/fusion/pipeline.py#L84L117) doing basically the same thing.
 
 So what do they do and why are they there?
 
