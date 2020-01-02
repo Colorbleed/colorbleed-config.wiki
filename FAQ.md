@@ -52,6 +52,9 @@ Avalon does **not** by default open the latest workfiles. This however can be do
 ```python
 # pseudocode for in your config in the "host" folder for
 # the specific application, e.g. config.maya
+import os
+import avalon.api
+
 def install():
 
     host = avalon.api.registered_host()
