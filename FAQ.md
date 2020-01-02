@@ -47,7 +47,7 @@ Whenever a host is correctly launched all it should do is connect to the Avalon 
 
 #### Open latest work file on launch
 
-Avalon does **not** by default open the latest workfiles. This however can be done on a per studio configuration. For example in your config `config.host.install()` you can do whatever you'd like directly after initializing the host application.
+Avalon does **not** by default open the latest workfiles. This however can be done in your studio configuration. For example in your config `config.host.install()` you can do whatever you'd like directly after initializing the host application.
 
 ```python
 # pseudocode for in your config in the "host" folder for
