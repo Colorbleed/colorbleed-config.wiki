@@ -57,16 +57,28 @@ def install():
     host = avalon.api.registered_host()
     workdir = host.work_root()
     extensions = host.file_extensions()
-    # List all files on Work Directory
-    files = [os.path.join(workdir, fname) for fname in os.listdir(workdir)]
-    # Filter matching file extension
-    files = [f for f in files if any(f.endswith(ext) for ext in extensions]
-    # Filter to only files
-    files = [f for f in files if os.path.isfile(f)]
-    # Sort by date modified
-    files = sorted(files, key=os.path.getmtime)
-    # Get latest modified
+    
+    # Get all files on Work Directory
+    files = []
+    for fname in os.listdir(workdir):
+        
+        # Ignore invalid extensions
+        if not any(fname.endswith(ext) for ext in extensions):
+            continue
+            
+        path = os.path.join(workdir, fname)
+        
+        # Ignore folders
+        if not os.path.isfile(path):
+            continue
+        
+        files.append(path)
+        
     if files:
+        # Sort by date modified
+        files = sorted(files, key=os.path.getmtime)
+        
+        # Open latest modified
         latest = files[-1]
         host.open_file(latest)
 ```
