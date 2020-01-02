@@ -40,3 +40,43 @@ Along with the Deadline jobs we [submit the current user "acre environment"](htt
 However, this could be quite different from how others using Avalon might be doing it. We're only doing it this way due to `acre` making it trivial to manage the mixed-OS paths for the dependencies.
 
 As such, Avalon is basically available on the network and it is not installed locally per slave.
+
+### What is Avalon's default startup sequence?
+
+Whenever a host is correctly launched all it should do is connect to the Avalon database and when a host integration supports it also expose an Avalon menu entry to allow easy access to its tools, like the Loader, Publish, etcetera.
+
+#### Open latest work file on launch
+
+Avalon does **not** by default open the latest workfiles. This however can be done on a per studio configuration. For example in your config `config.host.install()` you can do whatever you'd like directly after initializing the host application.
+
+```python
+# pseudocode for in your config in the "host" folder for
+# the specific application, e.g. config.maya
+def install():
+
+    host = avalon.api.registered_host()
+    workdir = host.work_root()
+    extensions = host.file_extensions()
+    # List all files on Work Directory
+    files = [os.path.join(workdir, fname) for fname in os.listdir(workdir)]
+    # Filter matching file extension
+    files = [f for f in files if any(f.endswith(ext) for ext in extensions]
+    # Filter to only files
+    files = [f for f in files if os.path.isfile(f)]
+    # Sort by date modified
+    files = sorted(files, key=os.path.getmtime)
+    # Get latest modified
+    if files:
+        latest = files[-1]
+        host.open_file(latest)
+```
+
+Or just show the work files tool directly:
+```python
+# pseudocode for in your config in the "host" folder for
+# the specific application, e.g. config.maya
+def install():
+
+    from avalon.tools import workfiles
+    workfiles.show()
+```
