@@ -87,8 +87,6 @@ Loaders define what types of published you content you can load and manage in th
 
 _Loaders are used by the loader tool and `api.load`, `api.remove`, `api.switch`, `api.update`_
 
-```
-
 ### Pyblish (Publishing)
 
 _These plug-ins are used by Pyblish on Publishing and can also be triggered using the `pyblish` api, e.g. `pyblish.util.publish()`_
