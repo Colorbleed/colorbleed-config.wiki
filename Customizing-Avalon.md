@@ -38,10 +38,18 @@ A Creator is used to define "collections" in your work file to prepare content f
 # pseudocode
 from avalon import api
 
-class Creator(api.Creator):
+class AlembicCreator(api.Creator):
+
+    label = "Alembic"
+    family = "pointcache" 
+
     def process(self):
         
+        # The settings provided by the Creator tool
+        # are stored in `self.data`, like "subset"
+
         instance = create("container")
+        instance.rename(self.data["subset"])
 
         # Set the data and settings from the Creator
         # interface on your container. That will be
@@ -57,9 +65,21 @@ class Creator(api.Creator):
         selection = get_selection()
         instance.add_members(selection)
 
+        # And often you'll add custom settings for
+        # the user to customize how to publish.
+        instance.set_data("startFrame", 1001)
+        instance.set_data("endFrame", 1200)
+        instance.set_data("writeVertexColors", True)
+
 ``` 
 
-**TODO Example Usage**
+At the top of the Creator plugin you can define attributes to define the behavior:
+
+| Attribute   |  Description |
+|---|---|
+| `label` |  The nice label shown in Creator tool |
+| `family` | The family data for this instance. See [Families](#families)  |
+| `defaults`  |  The default subset names to provide. See [Subsets](#subset) |
 
 ### Loaders
 
@@ -67,7 +87,7 @@ Loaders define what types of published you content you can load and manage in th
 
 _Loaders are used by the loader tool and `api.load`, `api.remove`, `api.switch`, `api.update`_
 
-**TODO Example Usage**
+```
 
 ### Pyblish (Publishing)
 
