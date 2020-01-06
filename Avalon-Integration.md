@@ -28,4 +28,25 @@ Add `{core}/setup/fusion` so the Fusion Scripts can be picked up. **TODO HOW TO?
 
 ### Cinema4D
 
-Add `{core}/setup/cinema4d` to `g_additionalModulePath` (for R19 and older use `C4D_PLUGINS_DIR`, see [here](https://github.com/getavalon/core/issues/497#issuecomment-568464990))
+_Only a WIP integration is available_
+
+Add `{core}/setup/cinema4d` to `g_additionalModulePath` (for R19 and older use `C4D_PLUGINS_DIR`, see [here](https://github.com/getavalon/core/issues/497#issuecomment-568464990)
+
+See: [Cinema4D Integration](https://github.com/getavalon/core/issues/497) for more details.
+
+### Isotropix Clarisse
+
+_Only a WIP integration is available_ 
+
+Add `{core}/setup/clarisse/startup.py` to `CLARISSE_STARTUP_SCRIPT` environment variable to to auto-initialize the Menu and tools.
+
+see [Clarisse Integration](https://github.com/getavalon/core/issues/502) for more details
+
+
+### Krita
+
+_Only a WIP integration is available_
+
+You will need to copy-paste the Krita plugin to your local install folder.
+
+See [Krita Integration](https://github.com/getavalon/core/issues/496) for more details.
