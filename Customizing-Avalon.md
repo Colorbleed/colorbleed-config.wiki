@@ -24,15 +24,40 @@ The API allows to uninstall the integration through `api.uninstall()` however th
 
 # Customizing Avalon with your studio config (issue #14)
 
-There are quite a few ways you can customize how Avalon behaves so you can adjust it to your needs. In essence Avalon **core** provides the shell of tools to work with and the **config** defines the workflow of your pipeline.
+In essence Avalon **core** provides the shell of tools to work with and the **config** defines the workflow of your pipeline. Without the config, there's literally nothing you can load and manage in Avalon aside of your work files.
 
 ## Avalon Plug-ins
 
-Avalon allows to define *plugins* to define the behavior for your pipeline. 
+To define the behavior of your pipeline you will need to set up your own configuration of Avalon *plug-ins* inside your *config*;
 
 ### Creators
 
-The Creator is used to define "collections" in your work file to prepare them for publishing. This is usually persistent data that saves with your scene, so that when anyone opens your scene later the output remains consistent. It also eases workflows for batch publishing.
+A Creator is used to define "collections" in your work file to prepare content for publishing. This is usually persistent data that saves with your scene, so that when anyone opens your scene later the output remains consistent. It also eases workflows for batch publishing. That is the recommended workflow in Avalon and is why Creator plugins exist.
+
+```python
+# pseudocode
+from avalon import api
+
+class Creator(api.Creator):
+    def process(self):
+        
+        instance = create("container")
+
+        # Set the data and settings from the Creator
+        # interface on your container. That will be
+        # the data you will read on "Publish" to identify
+        # how the user wanted to publish.
+        for key, value in self.data.items():
+            instance.set_data(key, value)
+
+        # Since Creators usually "contain" the nodes
+        # that are meant to be published it makes life
+        # life easier for the artist if we add the
+        # currently selected nodes to the instance.
+        selection = get_selection()
+        instance.add_members(selection)
+
+``` 
 
 **TODO Example Usage**
 
