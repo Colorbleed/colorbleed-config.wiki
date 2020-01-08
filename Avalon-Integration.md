@@ -12,9 +12,11 @@ Add `{core}/setup/maya` to `PYTHONPATH` environment variable.
 
 ### Houdini
 
-Add `{core}\res\houdini` to `HOUDINI_PATH`.
+Add `{core}/res/houdini` to `HOUDINI_SCRIPT_PATH`, this will make it run `123.py` on startup.
 
-This will make it find the `MainMenuCommon.xml` file and run `123.py` on startup.
+Add `{core}/res/houdini` to `HOUDINI_MENU_PATH`, this will make it find the `MainMenuCommon.xml`
+
+It is **very important** to end the environment variable with a `&` value in the list once, as that will have Houdini still load its default values too, e.g. `{core}/res/houdini;&` on Windows. See [Special Characters in Path Variables](https://www.sidefx.com/docs/houdini/basics/config_env.html#special-characters-in-path-variables).
 
 [Note that `123.py` does *not* get triggered in *Houdini Core*](https://www.sidefx.com/docs/houdini/hom/locations.html#startup) instead you'd need to rename or copy the `123.py` file to `houdinicore.py`. The `123.py` file works fine with Houdini Indie, Houdini Apprentice, etc. as long as its the FX version of Houdini.
 
