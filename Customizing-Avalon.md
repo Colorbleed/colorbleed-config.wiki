@@ -2,6 +2,14 @@ This page is *WORK IN PROGRESS* and should not be used as a decent reference.
 
 ---
 
+For any avalon pipeline there are two important pieces:
+- Avalon Core
+- Avalon Config
+
+The **core** is what is shared by everyone and defines the basic behavior of Avalon, like its tools, connections with the database, the API, etcetera. You should never really need to change Avalon core unless you're building a new host integration or there's an issue with its "default behavior". However, when starting your own configuration for Avalon you usually need to change nothing inside of Avalon core.
+
+The **config** is your Studio-specific configuration of your pipeline to work with Avalon. This defines what Loaders are available, how you Publish exactly and what validations are required for that.
+
 # Setting up Avalon
 
 ### Installing and uninstalling Avalon in a host application.
