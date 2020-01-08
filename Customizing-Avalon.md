@@ -19,6 +19,19 @@ Usually the Application integrations come with a setup that initialize Avalon fo
 
 The API allows to uninstall the integration through `api.uninstall()` however there is usually no reason to call this unless you want to explicitly remove the integration in the current session. The host applications should close down fine *without* an explicit call to `api.uninstall()`.
 
+These is the order of steps taken on `api.install(host)`:
+
+|  Step | Description  | 
+|----|----|
+| `io.install()` | Build `api.Session` from environment variables and connect to Avalon database |
+| `host.install()` | Trigger the Avalon Host Integration |
+| `config.host.install()` | The config Host Integration specific `install()` |
+| `register_host(host)` | Set the registered host |
+| `register_config(config)` | Set the registered config |
+| `config.install()` | The config global `install()` |
+
+Where `host` is the integration, e.g. `maya` or `nuke`.
+Where `config` is the studio configuration, e.g. the default `polly` or your studio config.
 
 ---
 
