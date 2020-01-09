@@ -52,3 +52,16 @@ _Only a WIP integration is available_
 You will need to copy-paste the Krita plugin to your local install folder.
 
 See [Krita Integration](https://github.com/getavalon/core/issues/496) for more details.
+
+---
+
+# Pyblish QML and host integrations
+
+Pyblish QML runs in a separate process from the host integration and thus runs in its own Python interpreter with PyQt5. It can happen when triggering Pyblish QML by default it will find the Python or PyQt5 of the host DCC (e.g. Houdini) except for the one you intend it to. This could result in failing run Pyblish QML in the subprocess correctly.
+
+It could result in errors like the following:
+```
+This application failed to start because it could not find or load the Qt platform plugin "windows".
+```
+
+To resolve these situations Pyblish QML allows you to set `PYBLISH_QML_PYTHON_EXECUTABLE` and `PYBLISH_QML_PYQT5` environment variables to have Pyblish pick that up explicitly. It can work without setting these for some host, but notice how the [Pyblish QML repository itself seems to recommend setting the environment variables](https://github.com/pyblish/pyblish-qml#requirements) in general.
