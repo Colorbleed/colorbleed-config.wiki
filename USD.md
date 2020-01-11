@@ -68,3 +68,12 @@ layout 10
 anim   20
 fx     40
 ```
+
+### Assembly / Set / Layout
+
+What to do with an assembly of assets? What would this USD workflow look like?
+
+1. Reference in Assets with the Loader.
+  - **TODO:** It would be great if we could expose that functionality inside the "Stage Manager"?
+2. Layout the scene the way you'd like.
+3. Create an output USD Rop for that which will [set kind to `Assembly`(?)](https://github.com/PixarAnimationStudios/USD/blob/master/extras/usd/tutorials/endToEnd/tutorial_scripts/create_Room_set.py#L62) and publish your subset to e.g. `usdAssembly` or `usdSet`?
