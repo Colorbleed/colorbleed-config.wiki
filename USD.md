@@ -1,7 +1,19 @@
-_This documentation is *Work in Progess* and is related to internal work done on integrating USD in Avalon_
+_This documentation is *Work in Progress* and is related to internal work done on integrating USD in Avalon_
 
+**Avalon Github Issues tracking USD status**
+
+- [Avalon USD Define USD workflow](https://github.com/getavalon/core/issues/477)
+- [Avalon USD ArResolver](https://github.com/getavalon/core/issues/478)
+- [Avalon USD Bootstrap asset/shot on creation](https://github.com/getavalon/core/issues/509)
+- [Avalon USD Houdini Solaris | Loading multiple files in a single file](https://github.com/getavalon/core/issues/480)
+- [Avalon USD Houdini Solaris | Writing out multiple dependent publishes in one go](https://github.com/getavalon/core/issues/481)
+
+---
 
 *Bootstrap USD asset notes*
+
+- [usd-interest | Generating Assets/Shots in USD Pipeline](https://groups.google.com/forum/#!topic/usd-interest/6EAc4wOHbgE)
+- [USD End to End example](https://graphics.pixar.com/usd/docs/End-to-End-Example.html) and [bootstrap source code](https://github.com/PixarAnimationStudios/USD/tree/master/extras/usd/tutorials/endToEnd)
 
 `create_asset()`
 ```
@@ -70,6 +82,9 @@ fx     40
 ```
 
 ### Assembly / Set / Layout
+
+References:
+- [AL_USDMaya - Shot/Set Workflow and Layers](https://github.com/AnimalLogic/AL_USDMaya/wiki/ShotSet-Workflow-and-Layers)
 
 What to do with an assembly of assets? What would this USD workflow look like?
 
